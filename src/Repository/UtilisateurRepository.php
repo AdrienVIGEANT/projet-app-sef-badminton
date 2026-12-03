@@ -57,4 +57,21 @@ class UtilisateurRepository extends ServiceEntityRepository implements PasswordU
 //            ->getOneOrNullResult()
 //        ;
 //    }
+
+    /**
+     * Retourne tous les utilisateurs ayant le rôle sportif, triés par nom.
+     *
+     * @return Utilisateur[]
+     */
+    public function findSportifs(): array
+    {
+        return $this->createQueryBuilder('u')
+            ->andWhere('u.roles LIKE :role')
+            ->setParameter('role', '%"ROLE_SPORTIF"%')
+            ->orderBy('u.nom', 'ASC')
+            ->addOrderBy('u.prenom', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
 }

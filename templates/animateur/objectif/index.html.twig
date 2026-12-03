@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Objectifs des sportifs{% endblock %}
+
+{% block body %}
+    <h1>Objectifs des sportifs</h1>
+    <p>
+        <a href="{{ path('app_animateur_dashboard') }}">← Retour</a>
+        · <a href="{{ path('app_animateur_objectif_new') }}">Ajouter un objectif</a>
+    </p>
+
+    {% for sportif in sportifs %}
+        <section>
+            <h2>{{ sportif.prenom }} {{ sportif.nom }}</h2>
+
+            {% if sportif.objectifs is empty %}
+                <p>Aucun objectif pour le moment.</p>
+            {% else %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Objectif</th>
+                            <th>Description</th>
+                            <th>État</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for objectif in sportif.objectifs %}
+                            <tr>
+                                <td>{{ objectif.titre }}</td>
+                                <td>{{ objectif.description }}</td>
+                                <td>{{ objectif.atteint ? 'Atteint' : 'En cours' }}</td>
+                                <td>
+                                    <a href="{{ path('app_animateur_objectif_edit', {id: objectif.id}) }}">Modifier</a>
+                                    <form method="post"
+                                          action="{{ path('app_animateur_objectif_delete', {id: objectif.id}) }}"
+                                          onsubmit="return confirm('Supprimer cet objectif ?');"
+                                          style="display:inline">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ objectif.id) }}">
+                                        <button type="submit">Supprimer</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% endif %}
+        </section>
+    {% else %}
+        <p>Aucun sportif n'est enregistré pour le moment.</p>
+    {% endfor %}
+{% endblock %}

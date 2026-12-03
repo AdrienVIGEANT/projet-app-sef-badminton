@@ -41,6 +41,7 @@ security:
         - { path: ^/admin, roles: ROLE_ADMIN }
         - { path: ^/animateur, roles: ROLE_ANIMATEUR }
         - { path: ^/sportif, roles: ROLE_SPORTIF }
+        - { path: ^/objectifs, roles: ROLE_SPORTIF }
 
 when@test:
     security:

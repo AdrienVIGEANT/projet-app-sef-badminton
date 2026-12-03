@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel objectif{% endblock %}
+
+{% block body %}
+    <h1>Nouvel objectif</h1>
+
+    {{ include('animateur/objectif/_form.html.twig') }}
+
+    <p><a href="{{ path('app_animateur_objectif_index') }}">← Retour à la liste</a></p>
+{% endblock %}
