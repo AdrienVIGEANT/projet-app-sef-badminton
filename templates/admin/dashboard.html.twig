@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Administration{% endblock %}
+
+{% block body %}
+    <h1>Administration</h1>
+    <p>Bienvenue {{ app.user.prenom }}.</p>
+
+    <ul>
+        <li><a href="{{ path('app_competition_index') }}">Gérer les compétitions</a></li>
+        <li>Adhérents (bientôt)</li>
+        <li>Entraîneurs (bientôt)</li>
+    </ul>
+{% endblock %}

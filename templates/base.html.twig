@@ -20,7 +20,17 @@
     </head>
     <body>
         {% if app.user %}
-            <p>Connecté : {{ app.user.userIdentifier }} · <a href="{{ path('app_logout') }}">Déconnexion</a></p>
+            <nav>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a href="{{ path('app_admin_dashboard') }}">Administration</a>
+                {% elseif is_granted('ROLE_ANIMATEUR') %}
+                    <a href="{{ path('app_animateur_dashboard') }}">Espace animateur</a>
+                {% elseif is_granted('ROLE_SPORTIF') %}
+                    <a href="{{ path('app_sportif_dashboard') }}">Mon espace</a>
+                {% endif %}
+                · {{ app.user.prenom }} {{ app.user.nom }}
+                · <a href="{{ path('app_logout') }}">Déconnexion</a>
+            </nav>
         {% endif %}
         {% block body %}{% endblock %}
     </body>
