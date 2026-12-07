@@ -63,15 +63,29 @@ class UtilisateurRepository extends ServiceEntityRepository implements PasswordU
      *
      * @return Utilisateur[]
      */
-    public function findSportifs(): array
+    /**
+     * Retourne les utilisateurs ayant un rôle donné, triés par nom.
+     * Les rôles sont stockés en JSON, d'où la recherche avec LIKE.
+     *
+     * @return Utilisateur[]
+     */
+    public function findParRole(string $role): array
     {
         return $this->createQueryBuilder('u')
             ->andWhere('u.roles LIKE :role')
-            ->setParameter('role', '%"ROLE_SPORTIF"%')
+            ->setParameter('role', '%"'.$role.'"%')
             ->orderBy('u.nom', 'ASC')
             ->addOrderBy('u.prenom', 'ASC')
             ->getQuery()
             ->getResult();
+    }
+
+    /**
+     * @return Utilisateur[]
+     */
+    public function findSportifs(): array
+    {
+        return $this->findParRole('ROLE_SPORTIF');
     }
 
 }

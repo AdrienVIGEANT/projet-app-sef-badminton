@@ -32,6 +32,9 @@
                 · <a href="{{ path('app_logout') }}">Déconnexion</a>
             </nav>
         {% endif %}
+        {% for message in app.flashes('success') %}
+            <p role="status"><strong>{{ message }}</strong></p>
+        {% endfor %}
         {% block body %}{% endblock %}
     </body>
 </html>

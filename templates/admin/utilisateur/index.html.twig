@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ type == 'animateur' ? 'Entraîneurs' : 'Adhérents' }}{% endblock %}
+
+{% block body %}
+    <h1>{{ type == 'animateur' ? 'Entraîneurs' : 'Adhérents' }}</h1>
+
+    <p>
+        <a href="{{ path('app_admin_dashboard') }}">← Retour</a>
+        · <a href="{{ path('app_admin_utilisateur_index', {type: 'sportif'}) }}">Adhérents</a>
+        · <a href="{{ path('app_admin_utilisateur_index', {type: 'animateur'}) }}">Entraîneurs</a>
+    </p>
+
+    <p>
+        <a href="{{ path('app_admin_utilisateur_new', {type: type}) }}">
+            Ajouter {{ type == 'animateur' ? 'un entraîneur' : 'un adhérent' }}
+        </a>
+    </p>
+
+    {% if utilisateurs is empty %}
+        <p>Aucun compte pour le moment.</p>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Prénom</th>
+                    <th>E-mail</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for utilisateur in utilisateurs %}
+                    <tr>
+                        <td>{{ utilisateur.nom }}</td>
+                        <td>{{ utilisateur.prenom }}</td>
+                        <td>{{ utilisateur.email }}</td>
+                        <td>
+                            <a href="{{ path('app_admin_utilisateur_edit', {id: utilisateur.id}) }}">Modifier</a>
+                            <form method="post"
+                                  action="{{ path('app_admin_utilisateur_delete', {id: utilisateur.id}) }}"
+                                  onsubmit="return confirm('Supprimer ce compte ? Ses objectifs seront aussi supprimés.');"
+                                  style="display:inline">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ utilisateur.id) }}">
+                                <button type="submit">Supprimer</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}
