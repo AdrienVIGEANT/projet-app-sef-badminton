@@ -1,4 +1,4 @@
-# projet-app-sef-escrime
+# projet-app-sef-badminton
 
 ## Présentation du projet
 
