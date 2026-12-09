@@ -28,7 +28,7 @@
                 {% elseif is_granted('ROLE_SPORTIF') %}
                     <a href="{{ path('app_sportif_dashboard') }}">Mon espace</a>
                 {% endif %}
-                · {{ app.user.prenom }} {{ app.user.nom }}
+                · <a href="{{ path('app_profil') }}">{{ app.user.prenom }} {{ app.user.nom }}</a>
                 · <a href="{{ path('app_logout') }}">Déconnexion</a>
             </nav>
         {% endif %}

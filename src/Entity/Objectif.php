@@ -3,6 +3,8 @@
 namespace App\Entity;
 
 use App\Repository\ObjectifRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -32,6 +34,20 @@ class Objectif
     #[ORM\JoinColumn(nullable: false)]
     #[Assert\NotNull(message: 'Choisissez un sportif.')]
     private ?Utilisateur $sportif = null;
+
+    /**
+     * Commentaires de l'animateur, du plus récent au plus ancien.
+     *
+     * @var Collection<int, CommentaireObjectif>
+     */
+    #[ORM\OneToMany(targetEntity: CommentaireObjectif::class, mappedBy: 'objectif', cascade: ['remove'], orphanRemoval: true)]
+    #[ORM\OrderBy(['creeLe' => 'DESC'])]
+    private Collection $commentaires;
+
+    public function __construct()
+    {
+        $this->commentaires = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -84,5 +100,13 @@ class Objectif
         $this->sportif = $sportif;
 
         return $this;
+    }
+
+    /**
+     * @return Collection<int, CommentaireObjectif>
+     */
+    public function getCommentaires(): Collection
+    {
+        return $this->commentaires;
     }
 }

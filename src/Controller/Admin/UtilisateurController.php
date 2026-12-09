@@ -11,6 +11,8 @@ use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PasswordHasher\Hasher\UserPasswordHasherInterface;
 use Symfony\Component\Routing\Attribute\Route;
+use App\Entity\CommentaireObjectif;
+use App\Repository\CommentaireObjectifRepository;
 
 #[Route('/admin/utilisateurs')]
 class UtilisateurController extends AbstractController
@@ -108,8 +110,12 @@ class UtilisateurController extends AbstractController
     }
 
     #[Route('/{id}/delete', name: 'app_admin_utilisateur_delete', requirements: ['id' => '\d+'], methods: ['POST'])]
-    public function delete(Request $request, Utilisateur $utilisateur, EntityManagerInterface $entityManager): Response
-    {
+    public function delete(
+        Request $request,
+        Utilisateur $utilisateur,
+        EntityManagerInterface $entityManager,
+        CommentaireObjectifRepository $commentaireRepository,
+    ): Response {
         $this->refuserSiAdmin($utilisateur);
         $type = $this->typeDe($utilisateur);
 
@@ -117,7 +123,12 @@ class UtilisateurController extends AbstractController
         if ($this->isCsrfTokenValid('delete'.$utilisateur->getId(), $request->getPayload()->getString('_token'))) {
             $nomComplet = $utilisateur->getPrenom().' '.$utilisateur->getNom();
 
-            // On supprime d'abord les objectifs du sportif, qui référencent son compte
+            // Commentaires écrits par ce compte (cas d'un animateur) : ils référencent son compte
+            foreach ($commentaireRepository->findBy(['auteur' => $utilisateur]) as $commentaire) {
+                $entityManager->remove($commentaire);
+            }
+
+            // Objectifs du compte (cas d'un sportif) : leurs commentaires partent avec eux
             foreach ($utilisateur->getObjectifs() as $objectif) {
                 $entityManager->remove($objectif);
             }

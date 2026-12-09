@@ -19,6 +19,18 @@
                     {% if objectif.description %}
                         <br>{{ objectif.description|nl2br }}
                     {% endif %}
+
+                    {% if objectif.commentaires is not empty %}
+                        <ul>
+                            {% for commentaire in objectif.commentaires %}
+                                <li>
+                                    <em>{{ commentaire.auteur.prenom }} {{ commentaire.auteur.nom }},
+                                    le {{ commentaire.creeLe|date('d/m/Y H:i', 'Europe/Paris') }}</em>
+                                    : {{ commentaire.contenu|nl2br }}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
                 </li>
             {% endfor %}
         </ul>

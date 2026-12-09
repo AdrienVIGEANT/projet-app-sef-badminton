@@ -32,6 +32,7 @@
                                 <td>{{ objectif.description }}</td>
                                 <td>{{ objectif.atteint ? 'Atteint' : 'En cours' }}</td>
                                 <td>
+                                    <a href="{{ path('app_animateur_objectif_commentaires', {id: objectif.id}) }}">Commentaires ({{ objectif.commentaires|length }})</a>
                                     <a href="{{ path('app_animateur_objectif_edit', {id: objectif.id}) }}">Modifier</a>
                                     <form method="post"
                                           action="{{ path('app_animateur_objectif_delete', {id: objectif.id}) }}"
