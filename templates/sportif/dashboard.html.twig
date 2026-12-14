@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon espace{% endblock %}
+
+{% block body %}
+    <h1>Mon espace sportif</h1>
+    <p>Bienvenue {{ app.user.prenom }}.</p>
+
+    <ul>
+        <li><a href="{{ path('app_objectifs') }}">Mes objectifs</a></li>
+        <li><a href="{{ path('app_profil') }}">Mon profil</a></li>
+    </ul>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Espace animateur{% endblock %}
+
+{% block body %}
+    <h1>Espace animateur</h1>
+    <p>Bienvenue {{ app.user.prenom }}.</p>
+
+    <ul>
+        <li><a href="{{ path('app_animateur_objectif_index') }}">Objectifs des sportifs</a></li>
+        <li><a href="{{ path('app_animateur_equipe_index') }}">Équipes</a></li>
+        <li>Entraînements (bientôt)</li>
+    </ul>
+{% endblock %}

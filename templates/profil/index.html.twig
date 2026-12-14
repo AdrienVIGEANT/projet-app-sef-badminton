@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon profil{% endblock %}
+
+{% block body %}
+    <h1>Mon profil</h1>
+
+    <p>
+        <strong>Nom :</strong> {{ app.user.prenom }} {{ app.user.nom }}<br>
+        <strong>E-mail :</strong> {{ app.user.email }}<br>
+        <strong>Rôle :</strong>
+        {% if is_granted('ROLE_ADMIN') %}Administrateur
+        {% elseif is_granted('ROLE_ANIMATEUR') %}Animateur
+        {% else %}Sportif{% endif %}
+    </p>
+
+    {% if estSportif %}
+        <h2>Ma progression</h2>
+
+        {% if nbTotal == 0 %}
+            <p>Votre animateur ne vous a pas encore fixé d'objectif.</p>
+        {% else %}
+            <p>{{ nbAtteints }} objectif(s) atteint(s) sur {{ nbTotal }} ({{ pourcentage }} %).</p>
+            <progress value="{{ pourcentage }}" max="100">{{ pourcentage }} %</progress>
+        {% endif %}
+
+        <p>L'indice de performance lié aux compétitions sera disponible plus tard.</p>
+        <p><a href="{{ path('app_objectifs') }}">Voir mes objectifs</a></p>
+    {% endif %}
+{% endblock %}

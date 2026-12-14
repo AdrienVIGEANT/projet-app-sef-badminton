@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mes objectifs{% endblock %}
+
+{% block body %}
+    <h1>Mes objectifs</h1>
+    <p><a href="{{ path('app_sportif_dashboard') }}">← Retour</a></p>
+
+    <p>{{ nbAtteints }} objectif(s) atteint(s) sur {{ objectifs|length }}.</p>
+
+    {% if objectifs is empty %}
+        <p>Votre animateur ne vous a pas encore fixé d'objectif.</p>
+    {% else %}
+        <ul>
+            {% for objectif in objectifs %}
+                <li>
+                    <strong>{{ objectif.titre }}</strong>
+                    : {{ objectif.atteint ? 'Atteint' : 'En cours' }}
+                    {% if objectif.description %}
+                        <br>{{ objectif.description|nl2br }}
+                    {% endif %}
+
+                    {% if objectif.commentaires is not empty %}
+                        <ul>
+                            {% for commentaire in objectif.commentaires %}
+                                <li>
+                                    <em>{{ commentaire.auteur.prenom }} {{ commentaire.auteur.nom }},
+                                    le {{ commentaire.creeLe|date('d/m/Y H:i', 'Europe/Paris') }}</em>
+                                    : {{ commentaire.contenu|nl2br }}
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+{% endblock %}

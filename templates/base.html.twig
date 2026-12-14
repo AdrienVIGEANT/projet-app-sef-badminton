@@ -19,6 +19,22 @@
         {% endif %}
     </head>
     <body>
+        {% if app.user %}
+            <nav>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a href="{{ path('app_admin_dashboard') }}">Administration</a>
+                {% elseif is_granted('ROLE_ANIMATEUR') %}
+                    <a href="{{ path('app_animateur_dashboard') }}">Espace animateur</a>
+                {% elseif is_granted('ROLE_SPORTIF') %}
+                    <a href="{{ path('app_sportif_dashboard') }}">Mon espace</a>
+                {% endif %}
+                · <a href="{{ path('app_profil') }}">{{ app.user.prenom }} {{ app.user.nom }}</a>
+                · <a href="{{ path('app_logout') }}">Déconnexion</a>
+            </nav>
+        {% endif %}
+        {% for message in app.flashes('success') %}
+            <p role="status"><strong>{{ message }}</strong></p>
+        {% endfor %}
         {% block body %}{% endblock %}
     </body>
 </html>

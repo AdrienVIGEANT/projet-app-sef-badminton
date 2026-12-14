@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau compte{% endblock %}
+
+{% block body %}
+    <h1>Nouveau compte</h1>
+
+    {{ include('admin/utilisateur/_form.html.twig', {bouton: 'Créer le compte'}) }}
+
+    <p><a href="{{ path('app_admin_utilisateur_index', {type: type}) }}">← Retour à la liste</a></p>
+{% endblock %}

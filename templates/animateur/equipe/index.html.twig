@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Équipes{% endblock %}
+
+{% block body %}
+    <h1>Équipes</h1>
+    <p>
+        <a href="{{ path('app_animateur_dashboard') }}">← Retour</a>
+        · <a href="{{ path('app_animateur_equipe_new') }}">Créer une équipe</a>
+    </p>
+
+    {% for equipe in equipes %}
+        <section>
+            <h2>{{ equipe.nom }} ({{ equipe.membres|length }} membre{{ equipe.membres|length > 1 ? 's' : '' }})</h2>
+
+            {% if equipe.membres is empty %}
+                <p>Aucun membre pour le moment.</p>
+            {% else %}
+                <ul>
+                    {% for membre in equipe.membres %}
+                        <li>{{ membre.prenom }} {{ membre.nom }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            <p>
+                <a href="{{ path('app_animateur_equipe_edit', {id: equipe.id}) }}">Modifier</a>
+                <form method="post"
+                      action="{{ path('app_animateur_equipe_delete', {id: equipe.id}) }}"
+                      onsubmit="return confirm('Supprimer cette équipe ? Les sportifs ne seront pas supprimés.');"
+                      style="display:inline">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete_equipe' ~ equipe.id) }}">
+                    <button type="submit">Supprimer</button>
+                </form>
+            </p>
+        </section>
+    {% else %}
+        <p>Aucune équipe pour le moment.</p>
+    {% endfor %}
+{% endblock %}

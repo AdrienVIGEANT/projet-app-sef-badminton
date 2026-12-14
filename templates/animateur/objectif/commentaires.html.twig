@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Commentaires sur l'objectif{% endblock %}
+
+{% block body %}
+    <h1>Objectif : {{ objectif.titre }}</h1>
+    <p><a href="{{ path('app_animateur_objectif_index') }}">← Retour aux objectifs</a></p>
+
+    <p>
+        <strong>Sportif :</strong> {{ objectif.sportif.prenom }} {{ objectif.sportif.nom }}<br>
+        <strong>État :</strong> {{ objectif.atteint ? 'Atteint' : 'En cours' }}
+    </p>
+    {% if objectif.description %}
+        <p>{{ objectif.description|nl2br }}</p>
+    {% endif %}
+
+    <h2>Commentaires</h2>
+    {% for commentaire in objectif.commentaires %}
+        <article>
+            <p>
+                <strong>{{ commentaire.auteur.prenom }} {{ commentaire.auteur.nom }}</strong>
+                · {{ commentaire.creeLe|date('d/m/Y H:i', 'Europe/Paris') }}
+            </p>
+            <p>{{ commentaire.contenu|nl2br }}</p>
+
+            {# Le bouton de suppression n'apparaît que pour l'auteur #}
+            {% if commentaire.auteur.id == app.user.id %}
+                <form method="post"
+                      action="{{ path('app_animateur_commentaire_delete', {id: commentaire.id}) }}"
+                      onsubmit="return confirm('Supprimer ce commentaire ?');">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete_commentaire' ~ commentaire.id) }}">
+                    <button type="submit">Supprimer</button>
+                </form>
+            {% endif %}
+        </article>
+    {% else %}
+        <p>Aucun commentaire pour le moment.</p>
+    {% endfor %}
+
+    <h2>Ajouter un commentaire</h2>
+    {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button type="submit">Publier</button>
+    {{ form_end(form) }}
+{% endblock %}
