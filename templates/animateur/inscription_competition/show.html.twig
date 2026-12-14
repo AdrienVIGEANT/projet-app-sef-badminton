@@ -45,6 +45,12 @@
 
     <h2>Participants ({{ inscriptions|length }})</h2>
 
+    <p>
+        <a href="{{ path('app_animateur_inscription_export', {id: competition.id}) }}">
+            Télécharger la liste des participants (CSV)
+        </a>
+    </p>
+
     {% if inscriptions is empty %}
         <p>Aucun participant n'est encore inscrit.</p>
     {% else %}

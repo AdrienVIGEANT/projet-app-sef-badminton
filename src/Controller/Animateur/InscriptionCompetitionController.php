@@ -38,6 +38,52 @@ class InscriptionCompetitionController extends AbstractController
         ]);
     }
 
+    #[Route('/{id}/exporter', name: 'app_animateur_inscription_export', requirements: ['id' => '\d+'], methods: ['GET'])]
+    public function exporter(
+        Competition $competition,
+        InscriptionCompetitionRepository $inscriptionRepository
+    ): Response {
+        $inscriptions = $inscriptionRepository->findByCompetition($competition);
+
+        // Création du fichier CSV en mémoire
+        $fichier = fopen('php://temp', 'r+');
+
+        // BOM UTF-8 pour que les accents soient correctement lus par Excel
+        fwrite($fichier, "\xEF\xBB\xBF");
+
+        // En-têtes du tableau
+        fputcsv($fichier, [
+            'Prénom',
+            'Nom',
+            'Date d\'inscription',
+            'Inscrit par'
+        ], ';', '"', '\\');
+
+        // Ajout des participants
+        foreach ($inscriptions as $inscription) {
+            $sportif = $inscription->getSportif();
+            $animateur = $inscription->getInscritPar();
+
+            fputcsv($fichier, [
+                $sportif->getPrenom(),
+                $sportif->getNom(),
+                $inscription->getDateInscription()->format('d/m/Y H:i'),
+                $animateur
+                    ? $animateur->getPrenom().' '.$animateur->getNom()
+                    : 'Ancien animateur'
+            ], ';', '"', '\\');
+        }
+
+        rewind($fichier);
+        $contenu = stream_get_contents($fichier);
+        fclose($fichier);
+
+        return new Response($contenu, Response::HTTP_OK, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="participants-competition-'.$competition->getId().'.csv"',
+        ]);
+    }
+
     #[Route('/{id}/inscrire', name: 'app_animateur_inscription_add', methods: ['POST'])]
     public function inscrire(
         Competition $competition,
