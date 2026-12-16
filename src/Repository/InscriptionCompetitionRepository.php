@@ -4,6 +4,7 @@ namespace App\Repository;
 
 use App\Entity\InscriptionCompetition;
 use App\Entity\Competition;
+use App\Entity\Utilisateur;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 
@@ -31,6 +32,23 @@ class InscriptionCompetitionRepository extends ServiceEntityRepository
             ->setParameter('competition', $competition)
             ->orderBy('s.nom', 'ASC')
             ->addOrderBy('s.prenom', 'ASC')
+            ->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * Retourne les inscriptions d'un sportif.
+     *
+     * @return InscriptionCompetition[]
+     */
+    public function findBySportif(Utilisateur $sportif): array
+    {
+        return $this->createQueryBuilder('i')
+            ->join('i.competition', 'c')
+            ->addSelect('c')
+            ->where('i.sportif = :sportif')
+            ->setParameter('sportif', $sportif)
+            ->orderBy('c.dateCompetition', 'ASC')
             ->getQuery()
             ->getResult();
     }
