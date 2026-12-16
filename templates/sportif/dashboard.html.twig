@@ -4,10 +4,39 @@
 
 {% block body %}
     <h1>Mon espace sportif</h1>
+
     <p>Bienvenue {{ app.user.prenom }}.</p>
 
     <ul>
         <li><a href="{{ path('app_objectifs') }}">Mes objectifs</a></li>
         <li><a href="{{ path('app_profil') }}">Mon profil</a></li>
     </ul>
+
+    <hr>
+
+    <h2>Mes compétitions</h2>
+
+    {% if inscriptions is empty %}
+        <p>Tu n'es inscrit à aucune compétition pour le moment.</p>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Compétition</th>
+                    <th>Lieu</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for inscription in inscriptions %}
+                    <tr>
+                        <td>{{ inscription.competition.nom }}</td>
+                        <td>{{ inscription.competition.lieu }}</td>
+                        <td>{{ inscription.competition.dateCompetition|date('d/m/Y') }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
 {% endblock %}

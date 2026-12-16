@@ -1,0 +1,91 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Participants - {{ competition.nom }}{% endblock %}
+
+{% block body %}
+    <h1>{{ competition.nom }}</h1>
+
+    <p>
+        <a href="{{ path('app_animateur_inscription_index') }}">← Retour aux compétitions</a>
+    </p>
+
+    <p><strong>Lieu :</strong> {{ competition.lieu }}</p>
+    <p><strong>Date :</strong> {{ competition.dateCompetition|date('d/m/Y') }}</p>
+
+    <hr>
+
+    <h2>Inscrire un sportif</h2>
+
+    {% set sportifsInscrits = inscriptions|map(i => i.sportif.id) %}
+
+    {% set sportifsDisponibles = sportifs|filter(s => s.id not in sportifsInscrits) %}
+
+    {% if sportifsDisponibles is not empty %}
+        <form method="post" action="{{ path('app_animateur_inscription_add', {id: competition.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('inscrire_sportif_' ~ competition.id) }}">
+
+            <label for="sportif_id">Choisir un sportif :</label>
+
+            <select name="sportif_id" id="sportif_id" required>
+                {% for sportif in sportifsDisponibles %}
+                    <option value="{{ sportif.id }}">
+                        {{ sportif.prenom }} {{ sportif.nom }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit">Inscrire le sportif</button>
+        </form>
+    {% else %}
+        <p>Tous les sportifs disponibles sont déjà inscrits à cette compétition.</p>
+    {% endif %}
+
+    <hr>
+
+    <h2>Participants ({{ inscriptions|length }})</h2>
+
+    <p>
+        <a href="{{ path('app_animateur_inscription_export', {id: competition.id}) }}">
+            Télécharger la liste des participants (CSV)
+        </a>
+    </p>
+
+    {% if inscriptions is empty %}
+        <p>Aucun participant n'est encore inscrit.</p>
+    {% else %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Sportif</th>
+                    <th>Date d'inscription</th>
+                    <th>Inscrit par</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for inscription in inscriptions %}
+                    <tr>
+                        <td>{{ inscription.sportif.prenom }} {{ inscription.sportif.nom }}</td>
+                        <td>{{ inscription.dateInscription|date('d/m/Y à H:i') }}</td>
+                        <td>
+                            {% if inscription.inscritPar %}
+                                {{ inscription.inscritPar.prenom }} {{ inscription.inscritPar.nom }}
+                            {% else %}
+                                Ancien animateur
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form method="post"
+                                  action="{{ path('app_animateur_inscription_delete', {id: inscription.id}) }}"
+                                  onsubmit="return confirm('Retirer ce sportif de la compétition ?');">
+                                <input type="hidden" name="_token" value="{{ csrf_token('supprimer_inscription_' ~ inscription.id) }}">
+                                <button type="submit">Désinscrire</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+{% endblock %}

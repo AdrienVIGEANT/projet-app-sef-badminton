@@ -1,0 +1,33 @@
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscriptions aux compétitions{% endblock %}
+
+{% block body %}
+    <h1>Inscriptions aux compétitions</h1>
+
+    <p>
+        <a href="{{ path('app_animateur_dashboard') }}">← Retour au tableau de bord</a>
+    </p>
+
+    {% for competition in competitions %}
+        <section>
+            <h2>{{ competition.nom }}</h2>
+
+            <p>
+                <strong>Lieu :</strong> {{ competition.lieu }}
+            </p>
+
+            <p>
+                <strong>Date :</strong>
+                {{ competition.dateCompetition|date('d/m/Y') }}
+            </p>
+
+            <a href="{{ path('app_animateur_inscription_show', {id: competition.id}) }}">
+                Gérer les participants
+            </a>
+        </section>
+    {% else %}
+        <p>Aucune compétition n'est disponible pour le moment.</p>
+    {% endfor %}
+{% endblock %}
